@@ -139,7 +139,3 @@ The application will be accessible at http://localhost:8000
 - Audio conversion issues may be related to ffmpeg installation
 - Browser microphone access requires HTTPS or localhost
 - Docker container logs can be viewed with: `docker logs raag-app`
-
-## License
-
-[Your License Information] 

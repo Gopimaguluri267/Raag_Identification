@@ -113,6 +113,9 @@ def export_rec():
 def predict_recording():
     app.logger.debug('Predicting recording')
     filepath = os.path.join(app.config['UPLOAD_FOLDER'], 'new_sample.wav')
+    if not os.path.exists(filepath):
+        flash('No recording found. Record and press Upload before Predict')
+        return render_template('riu.html')
     rg.MelSpec_Pitch(filepath)
     raaga = rp.pred(filepath)
     return render_template('results.html', raaga = raaga)
@@ -120,4 +123,4 @@ def predict_recording():
 if __name__=='__main__':
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
     app.logger.debug(f"Upload folder: {app.config['UPLOAD_FOLDER']}")
-    app.run(debug=True, host='0.0.0.0', port=8000)
+    app.run(debug=config.DEBUG, host='0.0.0.0', port=8000)

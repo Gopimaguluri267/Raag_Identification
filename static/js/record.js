@@ -29,7 +29,7 @@ function handlerFunction(stream) {
             let formdata = new FormData();
             formdata.append("file", blob, "sample.wav");
             try {
-                const response = await fetch('http://localhost:8000/exportrec', {
+                const response = await fetch('/exportrec', {
                     method: 'POST',
                     body: formdata
                 });
